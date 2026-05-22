@@ -1,0 +1,4406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="description" content="Samsara — Cafe Bar Restaurant in Tbilisi, Georgia. Authentic Georgian cuisine, craft cocktails and fine wine in the heart of the city.">
+<meta name="theme-color" content="#0a0806">
+<title>SAMSARA — Tbilisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;900&family=Raleway:wght@100;200;300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+/* =========================================
+   CUSTOM PROPERTIES
+========================================= */
+:root {
+  --gold:          #c8a45a;
+  --gold-light:    #e8c97a;
+  --gold-dim:      #8a6e35;
+  --gold-glow:     rgba(200,164,90,0.25);
+  --cream:         #f5efe0;
+  --dark:          #0a0806;
+  --dark2:         #110e0a;
+  --dark3:         #1a1510;
+  --dark4:         #221c14;
+  --dark5:         #2a2015;
+  --red:           #8b1a1a;
+  --red-bright:    #c02020;
+  --text-muted:    #7a6a50;
+  --text-dim:      #5a4a35;
+  --border:        rgba(200,164,90,0.18);
+  --border-strong: rgba(200,164,90,0.40);
+  --radius-sm:     3px;
+  --radius-md:     6px;
+  --ease-out:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-fast:  0.2s var(--ease-out);
+  --transition-med:   0.4s var(--ease-out);
+  --transition-slow:  0.7s var(--ease-out);
+  --font-display:  'Cinzel', serif;
+  --font-body:     'Raleway', sans-serif;
+  --font-accent:   'Cormorant Garamond', serif;
+  --max-width:     1400px;
+  --section-pad:   9rem;
+  --section-pad-sm:5rem;
+}
+
+/* =========================================
+   RESET & BASE
+========================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--dark);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 200;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.desktop-cursor {
+  cursor: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* =========================================
+   CUSTOM CURSOR  (desktop only)
+========================================= */
+#cursor,
+#cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  display: none;
+}
+
+#cursor {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transition: transform 0.1s, background 0.3s;
+  mix-blend-mode: difference;
+}
+
+#cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(200,164,90,0.65);
+  transition: transform 0.15s, border-color 0.3s;
+}
+
+body.desktop-cursor #cursor,
+body.desktop-cursor #cursor-ring {
+  display: block;
+}
+
+/* =========================================
+   LOADER
+========================================= */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--dark);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ornament {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  animation: loaderSpin 8s linear infinite;
+}
+
+.loader-ornament-inner {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(200,164,90,0.1);
+  border-radius: 50%;
+  animation: loaderSpin 5s linear infinite reverse;
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  animation: loaderPulse 2.5s ease-in-out infinite;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.loader-sub {
+  font-family: var(--font-body);
+  font-weight: 100;
+  font-size: 0.68rem;
+  letter-spacing: 0.6em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  display: block;
+}
+
+.loader-bar-wrap {
+  width: 180px;
+  height: 1px;
+  background: rgba(200,164,90,0.15);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.loader-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: loadingBar 2.8s ease-in-out forwards;
+}
+
+.loader-percent {
+  font-family: var(--font-display);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  margin-top: 1rem;
+  display: block;
+}
+
+@keyframes loadingBar {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 1;   text-shadow: 0 0 40px rgba(200,164,90,0.4); }
+  50%       { opacity: 0.7; text-shadow: 0 0 80px rgba(200,164,90,0.8); }
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.8rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(10,8,6,0.97) 0%, transparent 100%);
+  transition: padding var(--transition-med), background var(--transition-med), border-color var(--transition-med);
+  border-bottom: 1px solid transparent;
+}
+
+#navbar.scrolled {
+  background: rgba(10,8,6,0.98);
+  padding: 1.1rem 4rem;
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  font-weight: 400;
+  text-decoration: none;
+  transition: opacity var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.nav-logo:hover { opacity: 0.8; }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 0.68rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 300;
+  opacity: 0.65;
+  transition: opacity var(--transition-fast), color var(--transition-fast);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width var(--transition-med);
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.nav-links a:hover::after { width: 100%; }
+
+.nav-reserve-btn {
+  display: inline-block;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.65rem 1.7rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+}
+
+.nav-reserve-btn:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 4px;
+  background: none;
+  border: none;
+}
+
+.nav-hamburger span {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background: var(--gold);
+  transition: transform var(--transition-med), opacity var(--transition-fast);
+}
+
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: rgba(10,8,6,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  transform: translateX(100%);
+  transition: transform var(--transition-slow);
+}
+
+.mobile-menu.open {
+  transform: translateX(0);
+}
+
+.mobile-menu a {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  letter-spacing: 0.15em;
+  color: var(--cream);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--transition-med), transform var(--transition-med), color var(--transition-fast);
+}
+
+.mobile-menu.open a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu.open a:nth-child(1) { transition-delay: 0.05s; }
+.mobile-menu.open a:nth-child(2) { transition-delay: 0.10s; }
+.mobile-menu.open a:nth-child(3) { transition-delay: 0.15s; }
+.mobile-menu.open a:nth-child(4) { transition-delay: 0.20s; }
+.mobile-menu.open a:nth-child(5) { transition-delay: 0.25s; }
+.mobile-menu.open a:nth-child(6) { transition-delay: 0.30s; }
+
+.mobile-menu a:hover { color: var(--gold); }
+
+/* =========================================
+   UTILITY CLASSES
+========================================= */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 4rem;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.7em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+  margin-bottom: 1.2rem;
+}
+
+.gold-divider {
+  display: block;
+  width: 70px;
+  height: 1px;
+  background: linear-gradient(to right, var(--gold), transparent);
+  margin-bottom: 2.5rem;
+}
+
+.gold-divider.center {
+  margin-left: auto;
+  margin-right: auto;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  width: 120px;
+}
+
+.text-gold { color: var(--gold); }
+.text-muted { color: var(--text-muted); }
+
+.italic-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.5rem;
+  transition: all var(--transition-fast);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dim) 100%);
+  color: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -110%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  transition: left 0.55s ease;
+}
+
+.btn-gold:hover::before { left: 110%; }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid rgba(245,239,224,0.3);
+  color: var(--cream);
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.btn-outline-gold {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.btn-outline-gold:hover {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+/* Scroll Reveal */
+.reveal,
+.reveal-left,
+.reveal-right,
+.reveal-scale {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.reveal         { transform: translateY(45px); }
+.reveal-left    { transform: translateX(-45px); }
+.reveal-right   { transform: translateX(45px); }
+.reveal-scale   { transform: scale(0.94); }
+
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible,
+.reveal-scale.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.reveal.delay-1 { transition-delay: 0.1s; }
+.reveal.delay-2 { transition-delay: 0.2s; }
+.reveal.delay-3 { transition-delay: 0.3s; }
+.reveal.delay-4 { transition-delay: 0.4s; }
+.reveal.delay-5 { transition-delay: 0.5s; }
+
+/* =========================================
+   SECTION: HERO
+========================================= */
+#hero {
+  position: relative;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-gradient-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 50%, transparent 20%, rgba(10,8,6,0.65) 80%),
+    linear-gradient(to bottom, rgba(10,8,6,0.4) 0%, transparent 30%, transparent 70%, rgba(10,8,6,0.85) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+  opacity: 0;
+  transform: translateY(35px);
+  animation: heroIn 1.4s var(--ease-out) 3.0s forwards;
+}
+
+@keyframes heroIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 100;
+  font-size: 0.68rem;
+  letter-spacing: 0.85em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 16vw, 13rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 0.88;
+  background: linear-gradient(160deg, var(--gold-light) 0%, var(--gold) 45%, var(--gold-dim) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 1.4rem;
+}
+
+.hero-subtitle {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.55rem);
+  color: rgba(245,239,224,0.7);
+  letter-spacing: 0.2em;
+  margin-bottom: 0.7rem;
+}
+
+.hero-location {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.55em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 3.5rem;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 1.4rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Hero scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  opacity: 0;
+  animation: heroIn 1s ease 4.2s forwards;
+}
+
+.scroll-indicator span {
+  font-size: 0.58rem;
+  letter-spacing: 0.45em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.scroll-indicator-line {
+  width: 1px;
+  height: 55px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollBounce 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { opacity: 0.3; transform: scaleY(1); }
+  50%       { opacity: 1;   transform: scaleY(0.65); }
+}
+
+/* =========================================
+   SECTION: MARQUEE
+========================================= */
+.marquee-strip {
+  overflow: hidden;
+  background: var(--dark4);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.marquee-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* =========================================
+   SECTION: STORY / INTRO
+========================================= */
+#story {
+  padding: var(--section-pad) 0;
+  background: var(--dark2);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+}
+
+.story-text {}
+
+.story-text p {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  line-height: 1.95;
+  color: rgba(245,239,224,0.72);
+  font-weight: 300;
+  margin-bottom: 1.8rem;
+}
+
+.story-numbers {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--border);
+}
+
+.story-stat {}
+
+.story-stat-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.story-stat-label {
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.story-visual {
+  position: relative;
+}
+
+#story-canvas {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.story-canvas-caption {
+  position: absolute;
+  bottom: -1.6rem;
+  right: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.4em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.story-corner-deco {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.story-corner-deco.tl {
+  top: -15px;
+  left: -15px;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+}
+
+.story-corner-deco.br {
+  bottom: -15px;
+  right: -15px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+}
+
+/* =========================================
+   SECTION: PHILOSOPHY BANNER
+========================================= */
+#philosophy {
+  padding: 8rem 0;
+  background: var(--dark);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.philosophy-bg-word {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 17vw, 17rem);
+  font-weight: 900;
+  color: rgba(200,164,90,0.025);
+  white-space: nowrap;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.philosophy-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.philosophy-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.philosophy-ornament-line {
+  width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold));
+}
+
+.philosophy-ornament-line.rev {
+  background: linear-gradient(to left, transparent, var(--gold));
+}
+
+.philosophy-ornament-diamond {
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.philosophy-quote {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--cream);
+  margin-bottom: 2.5rem;
+}
+
+.philosophy-quote em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.philosophy-author {
+  font-size: 0.65rem;
+  letter-spacing: 0.5em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   SECTION: MENU (REAL GLOVO DATA)
+========================================= */
+#menu {
+  padding: var(--section-pad) 0;
+  background: var(--dark3);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.menu-tabs-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  border: 1px solid var(--border);
+}
+
+.menu-tab-btn {
+  padding: 0.75rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: color var(--transition-fast), background var(--transition-fast);
+  white-space: nowrap;
+}
+
+.menu-tab-btn:last-child { border-right: none; }
+
+.menu-tab-btn:hover {
+  color: var(--cream);
+  background: rgba(200,164,90,0.05);
+}
+
+.menu-tab-btn.active {
+  color: var(--dark);
+  background: var(--gold);
+}
+
+.menu-panel {
+  display: none;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.menu-panel.active {
+  display: grid;
+}
+
+.menu-card {
+  background: var(--dark4);
+  padding: 2.2rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background var(--transition-fast);
+}
+
+.menu-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 0;
+  background: var(--gold);
+  transition: height var(--transition-med);
+}
+
+.menu-card:hover { background: rgba(34,28,20,0.95); }
+.menu-card:hover::before { height: 100%; }
+
+.menu-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.65rem;
+}
+
+.menu-card-name {
+  font-family: var(--font-accent);
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--cream);
+  line-height: 1.3;
+}
+
+.menu-card-name-geo {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+  letter-spacing: 0.02em;
+}
+
+.menu-card-price {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.menu-card-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.menu-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.menu-tag {
+  font-size: 0.52rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  border: 1px solid rgba(200,164,90,0.28);
+  padding: 0.25rem 0.7rem;
+}
+
+/* =========================================
+   SECTION: THE BAR
+========================================= */
+#bar {
+  padding: var(--section-pad) 0;
+  background: var(--dark2);
+  overflow: hidden;
+}
+
+.bar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+}
+
+#bar-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1.1;
+  display: block;
+}
+
+.bar-content {}
+
+.cocktail-list {
+  list-style: none;
+  margin-top: 0;
+}
+
+.cocktail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color var(--transition-fast);
+  cursor: default;
+}
+
+.cocktail-item:hover { border-bottom-color: var(--gold-dim); }
+.cocktail-item:first-child { border-top: 1px solid var(--border); }
+
+.cocktail-num {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.1em;
+  padding-top: 0.3rem;
+  min-width: 28px;
+}
+
+.cocktail-body { flex: 1; }
+
+.cocktail-name {
+  font-family: var(--font-accent);
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.3rem;
+  transition: color var(--transition-fast);
+}
+
+.cocktail-item:hover .cocktail-name { color: var(--gold); }
+
+.cocktail-desc {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.cocktail-price {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  color: var(--gold);
+  min-width: 52px;
+  text-align: right;
+  padding-top: 0.3rem;
+}
+
+/* Alcoholic drinks from Glovo */
+.drinks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin-top: 5rem;
+}
+
+.drink-card {
+  background: var(--dark4);
+  padding: 1.8rem 2rem;
+  transition: background var(--transition-fast);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.drink-card:hover { background: var(--dark5); }
+
+.drink-info {}
+
+.drink-name {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--cream);
+  margin-bottom: 0.25rem;
+}
+
+.drink-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: 0.03em;
+}
+
+.drink-price {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SECTION: COFFEE & DRINKS
+========================================= */
+#cafe {
+  padding: var(--section-pad) 0;
+  background: var(--dark);
+}
+
+.cafe-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.cafe-column {
+  padding: 4rem;
+  background: var(--dark3);
+}
+
+.cafe-column-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.cafe-list {
+  list-style: none;
+}
+
+.cafe-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(200,164,90,0.07);
+  gap: 1rem;
+}
+
+.cafe-list-item:last-child { border-bottom: none; }
+
+.cafe-item-name {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.cafe-item-sub {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+.cafe-item-price {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   SECTION: AMBIANCE
+========================================= */
+#ambiance {
+  padding: var(--section-pad) 0;
+  background: var(--dark3);
+}
+
+.ambiance-header {
+  text-align: center;
+  margin-bottom: 5.5rem;
+}
+
+.ambiance-mosaic {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 3px;
+}
+
+.ambiance-tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--dark4);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+  padding: 2.2rem;
+  transition: transform 0.4s ease;
+}
+
+.ambiance-tile:first-child {
+  grid-row: span 2;
+  min-height: 580px;
+}
+
+.ambiance-tile:hover { transform: scale(1.008); z-index: 2; }
+
+.ambiance-tile-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ambiance-tile-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10,8,6,0.92) 0%,
+    rgba(10,8,6,0.4) 45%,
+    transparent 100%
+  );
+}
+
+.ambiance-tile-content {
+  position: relative;
+  z-index: 1;
+}
+
+.ambiance-tile-num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-bottom: 0.6rem;
+}
+
+.ambiance-tile-title {
+  font-family: var(--font-accent);
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--cream);
+  margin-bottom: 0.6rem;
+}
+
+.ambiance-tile-desc {
+  font-size: 0.73rem;
+  color: rgba(245,239,224,0.6);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+/* =========================================
+   SECTION: CHEF
+========================================= */
+#chef {
+  padding: var(--section-pad) 0;
+  background: var(--dark2);
+}
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+}
+
+.chef-visual {
+  position: relative;
+}
+
+#chef-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.chef-deco-tl {
+  position: absolute;
+  top: -14px;
+  left: -14px;
+  width: 55px;
+  height: 55px;
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  pointer-events: none;
+}
+
+.chef-deco-br {
+  position: absolute;
+  bottom: -14px;
+  right: -14px;
+  width: 55px;
+  height: 55px;
+  border-bottom: 1px solid var(--border-strong);
+  border-right: 1px solid var(--border-strong);
+  pointer-events: none;
+}
+
+.chef-content {}
+
+.chef-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+
+.chef-role {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.4em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 2.8rem;
+}
+
+.chef-content p {
+  font-family: var(--font-accent);
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: rgba(245,239,224,0.72);
+  font-weight: 300;
+  margin-bottom: 1.4rem;
+}
+
+.chef-awards {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.chef-award-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.chef-award-icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.chef-award-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.5;
+}
+
+.chef-award-text {
+  font-size: 0.75rem;
+  color: rgba(245,239,224,0.65);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.chef-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.chef-stat-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+
+.chef-stat-lbl {
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* =========================================
+   SECTION: GALLERY 3D
+========================================= */
+#gallery {
+  height: 65vh;
+  min-height: 400px;
+  position: relative;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+#gallery-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.gallery-ui {
+  position: absolute;
+  bottom: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-ui span {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.5em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.gallery-ui-line {
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(to bottom, var(--gold-dim), transparent);
+  margin: 0 auto;
+}
+
+/* =========================================
+   SECTION: DELIVERY BANNER
+========================================= */
+#delivery {
+  padding: 5rem 0;
+  background: var(--dark4);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.delivery-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.delivery-text {}
+
+.delivery-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.6em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+
+.delivery-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  font-weight: 400;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.delivery-desc {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  color: rgba(245,239,224,0.6);
+  font-weight: 300;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+.delivery-actions {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.glovo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #FFC244;
+  color: #1a1a1a;
+  padding: 0.9rem 2rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.glovo-badge:hover {
+  background: #FFD166;
+  transform: translateY(-2px);
+}
+
+.glovo-icon {
+  width: 22px;
+  height: 22px;
+  fill: #1a1a1a;
+}
+
+/* =========================================
+   SECTION: VISIT
+========================================= */
+#visit {
+  padding: var(--section-pad) 0;
+  background: var(--dark3);
+}
+
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+}
+
+.visit-info {}
+
+.visit-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 2rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.visit-row:first-of-type { border-top: 1px solid var(--border); }
+
+.visit-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.visit-value {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  color: var(--cream);
+  line-height: 1.65;
+  font-weight: 300;
+}
+
+.visit-map-wrap {
+  position: relative;
+}
+
+#map-canvas {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+/* =========================================
+   SECTION: RESERVATION
+========================================= */
+#reservation {
+  padding: var(--section-pad) 0;
+  background: var(--dark);
+  position: relative;
+  overflow: hidden;
+}
+
+#res-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.reservation-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.reservation-wrap .section-title {
+  margin-bottom: 0.8rem;
+}
+
+.reservation-lead {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  color: rgba(245,239,224,0.58);
+  font-weight: 300;
+  line-height: 1.75;
+  margin-bottom: 3rem;
+}
+
+.res-form {
+  text-align: left;
+}
+
+.res-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+
+.res-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.res-field.full { grid-column: 1 / -1; }
+
+.res-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.38em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.res-input,
+.res-select,
+.res-textarea {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-bottom-color: rgba(200,164,90,0.45);
+  color: var(--cream);
+  padding: 0.95rem 1.1rem;
+  font-family: var(--font-body);
+  font-weight: 200;
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+}
+
+.res-input::placeholder,
+.res-textarea::placeholder {
+  color: var(--text-dim);
+  opacity: 1;
+}
+
+.res-input:focus,
+.res-select:focus,
+.res-textarea:focus {
+  border-color: var(--gold);
+  background: rgba(200,164,90,0.04);
+}
+
+.res-textarea {
+  height: 100px;
+  resize: none;
+}
+
+.res-select option {
+  background: var(--dark3);
+  color: var(--cream);
+}
+
+.res-submit {
+  width: 100%;
+  padding: 1.25rem;
+  margin-top: 0.5rem;
+  font-size: 0.72rem;
+}
+
+/* =========================================
+   TOAST
+========================================= */
+.toast-box {
+  position: fixed;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  background: var(--dark4);
+  border: 1px solid var(--gold);
+  padding: 1.4rem 1.8rem;
+  z-index: 9999;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: all 0.45s var(--ease-out);
+  max-width: 320px;
+}
+
+.toast-box.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast-title {
+  font-family: var(--font-accent);
+  font-size: 1.05rem;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+  font-weight: 400;
+}
+
+.toast-body {
+  font-size: 0.76rem;
+  color: rgba(245,239,224,0.65);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  padding: 6rem 0 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 5rem;
+}
+
+.footer-brand-logo {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  letter-spacing: 0.35em;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+  font-weight: 400;
+}
+
+.footer-brand p {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  font-weight: 300;
+  max-width: 270px;
+  margin-bottom: 2rem;
+}
+
+.footer-social-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.footer-social-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.footer-social-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200,164,90,0.07);
+}
+
+.footer-col-title {
+  font-size: 0.58rem;
+  letter-spacing: 0.45em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 400;
+  margin-bottom: 1.8rem;
+  font-family: var(--font-body);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.footer-col ul li a {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  transition: color var(--transition-fast);
+}
+
+.footer-col ul li a:hover { color: var(--cream); }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-bottom p {
+  font-size: 0.62rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+  font-weight: 300;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 1100px) {
+  .container { padding: 0 2.5rem; }
+  #navbar { padding: 1.5rem 2.5rem; }
+  #navbar.scrolled { padding: 1rem 2.5rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --section-pad: 5rem;
+  }
+
+  .container { padding: 0 1.8rem; }
+  #navbar { padding: 1.2rem 1.8rem; }
+  #navbar.scrolled { padding: 0.9rem 1.8rem; }
+
+  .nav-links,
+  .nav-reserve-btn { display: none; }
+
+  .nav-hamburger { display: flex; }
+
+  .story-grid,
+  .bar-grid,
+  .chef-grid,
+  .visit-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+
+  .ambiance-mosaic {
+    grid-template-columns: 1fr;
+  }
+  .ambiance-tile:first-child {
+    grid-row: auto;
+    min-height: 280px;
+  }
+
+  .menu-panel { grid-template-columns: 1fr; }
+
+  .drinks-grid { grid-template-columns: 1fr; }
+
+  .cafe-split { grid-template-columns: 1fr; }
+
+  .res-grid { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .delivery-inner { flex-direction: column; text-align: center; }
+
+  .chef-stats-row { grid-template-columns: repeat(3,1fr); }
+
+  .hero-ctas { flex-direction: column; align-items: center; }
+
+  .menu-tabs-list { flex-wrap: nowrap; overflow-x: auto; }
+
+  #gallery { height: 45vh; min-height: 300px; }
+}
+
+@media (max-width: 600px) {
+  .container { padding: 0 1.2rem; }
+  .story-numbers { grid-template-columns: repeat(3,1fr); }
+  .menu-tab-btn { padding: 0.65rem 0.9rem; font-size: 0.56rem; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .cafe-column { padding: 2.5rem 1.5rem; }
+  .menu-card { padding: 1.8rem 1.5rem; }
+}
+
+/* =========================================
+   PERFORMANCE: PREFER REDUCED MOTION
+========================================= */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .loader-bar { animation: none; width: 100%; }
+  .loader-logo { animation: none; }
+  .marquee-track { animation: none; }
+  .scroll-indicator-line { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== CURSOR ============== -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- ============== TOAST ============== -->
+<div class="toast-box" id="toast">
+  <div class="toast-title">Reservation Received</div>
+  <div class="toast-body">Thank you. We will confirm your table within the hour.</div>
+</div>
+
+<!-- ============== LOADER ============== -->
+<div id="loader">
+  <div class="loader-ornament"></div>
+  <div class="loader-ornament-inner"></div>
+  <div class="loader-content">
+    <span class="loader-logo">SAMSARA</span>
+    <span class="loader-sub">Tbilisi · Georgia</span>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <span class="loader-percent" id="loader-percent">0%</span>
+  </div>
+</div>
+
+<!-- ============== MOBILE MENU ============== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#story" onclick="closeMobileMenu()">Story</a>
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#bar" onclick="closeMobileMenu()">Bar</a>
+  <a href="#chef" onclick="closeMobileMenu()">Chef</a>
+  <a href="#visit" onclick="closeMobileMenu()">Visit</a>
+  <a href="#reservation" onclick="closeMobileMenu()">Reserve</a>
+</div>
+
+<!-- ============== NAVBAR ============== -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">SAMSARA</a>
+
+  <ul class="nav-links">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#bar">Bar</a></li>
+    <li><a href="#chef">Chef</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+
+  <a href="#reservation" class="nav-reserve-btn">Reserve a Table</a>
+
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ============================================================
+     SECTION: HERO
+============================================================ -->
+<section id="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-gradient-overlay"></div>
+
+  <div class="hero-content">
+    <span class="hero-eyebrow">Cafe · Bar · Restaurant</span>
+    <h1 class="hero-title">SAMSARA</h1>
+    <p class="hero-subtitle">Where every moment becomes a journey</p>
+    <span class="hero-location">Tbilisi, Georgia</span>
+
+    <div class="hero-ctas">
+      <a href="#menu" class="btn btn-gold">Explore Menu</a>
+      <a href="#reservation" class="btn btn-outline">Reserve Now</a>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-indicator-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MARQUEE STRIP
+============================================================ -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item"><span class="marquee-dot"></span>Georgian Cuisine</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Craft Cocktails</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Natural Wines</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tbilisi · Georgia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Open Daily</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Chardin Street</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fine Dining</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wine Cellar Bar</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Garden Terrace</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Georgian Cuisine</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Craft Cocktails</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Natural Wines</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Tbilisi · Georgia</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Open Daily</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Chardin Street</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Fine Dining</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Wine Cellar Bar</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>Garden Terrace</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION: STORY
+============================================================ -->
+<section id="story">
+  <div class="container">
+    <div class="story-grid">
+
+      <div class="story-text reveal-left">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title">A Sanctuary<br><span class="italic-accent">of Flavors</span></h2>
+        <span class="gold-divider"></span>
+
+        <p>Nestled in the heart of Tbilisi, Samsara is more than a restaurant — it is a philosophy. Named after the eternal cycle of existence, we believe that great food, fine wine, and intimate atmosphere create a timeless loop of pleasure.</p>
+
+        <p>Our kitchen fuses the ancient traditions of Georgian cuisine with contemporary culinary artistry. Every dish tells a story of the Caucasus — its mountains, its valleys, its centuries of unbroken hospitality.</p>
+
+        <p>From morning coffee rituals to late-night cocktails under candlelight, Samsara holds space for every chapter of your day. We are cafe, bar, and restaurant — all under one roof, all breathing the same soul.</p>
+
+        <a href="#menu" class="btn btn-outline-gold" style="margin-top:1.5rem">Discover the Menu</a>
+
+        <div class="story-numbers">
+          <div class="story-stat">
+            <span class="story-stat-num">2019</span>
+            <span class="story-stat-label">Est. Tbilisi</span>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num">9+</span>
+            <span class="story-stat-label">Menu Categories</span>
+          </div>
+          <div class="story-stat">
+            <span class="story-stat-num">100%</span>
+            <span class="story-stat-label">Georgian Soul</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="story-visual reveal-right">
+        <div class="story-corner-deco tl"></div>
+        <canvas id="story-canvas" aria-hidden="true"></canvas>
+        <div class="story-corner-deco br"></div>
+        <span class="story-canvas-caption">Est. 2019 — Tbilisi, Georgia</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: PHILOSOPHY
+============================================================ -->
+<section id="philosophy">
+  <div class="philosophy-bg-word" aria-hidden="true">SAMSARA</div>
+
+  <div class="container">
+    <div class="philosophy-inner reveal">
+      <span class="section-label" style="text-align:center;display:block">Philosophy</span>
+
+      <div class="philosophy-ornament">
+        <div class="philosophy-ornament-line"></div>
+        <div class="philosophy-ornament-diamond"></div>
+        <div class="philosophy-ornament-line rev"></div>
+      </div>
+
+      <blockquote class="philosophy-quote">
+        "Food is the thread that weaves us into the <em>fabric of place.</em> At Samsara, we don't just cook — we invoke the spirit of Georgia, one plate at a time."
+      </blockquote>
+
+      <span class="gold-divider center"></span>
+      <span class="philosophy-author">— Head Chef, Nino Kvaratskhelia</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: MENU  (Real menu from Glovo / Samsara Tbilisi)
+============================================================ -->
+<section id="menu">
+  <div class="container">
+
+    <div class="menu-header reveal">
+      <div>
+        <span class="section-label">Culinary Journey</span>
+        <h2 class="section-title">The Menu</h2>
+      </div>
+
+      <ul class="menu-tabs-list" role="tablist">
+        <li><button class="menu-tab-btn active" data-tab="mains"    role="tab">Main Dishes</button></li>
+        <li><button class="menu-tab-btn"         data-tab="cold"     role="tab">Cold Dishes</button></li>
+        <li><button class="menu-tab-btn"         data-tab="soups"    role="tab">Soups</button></li>
+        <li><button class="menu-tab-btn"         data-tab="pastry"   role="tab">Pastry</button></li>
+        <li><button class="menu-tab-btn"         data-tab="snacks"   role="tab">Snacks</button></li>
+        <li><button class="menu-tab-btn"         data-tab="desserts" role="tab">Desserts</button></li>
+      </ul>
+    </div>
+
+    <!-- MAIN DISHES — მთავარი კერძები -->
+    <div class="menu-panel active" id="tab-mains" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Veal Chakapuli
+              <span class="menu-card-name-geo">ხბოს ჩაქაფული</span>
+            </div>
+          </div>
+          <span class="menu-card-price">42 ₾</span>
+        </div>
+        <p class="menu-card-desc">Tender veal braised in a fragrant broth of fresh tarragon, tkemali plum sauce and aromatic herbs — one of Georgia's most beloved spring dishes.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Georgian Classic</span>
+          <span class="menu-tag">Seasonal</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chicken in Blackberry Sauce
+              <span class="menu-card-name-geo">წიწილა მაყვალში</span>
+            </div>
+          </div>
+          <span class="menu-card-price">42 ₾</span>
+        </div>
+        <p class="menu-card-desc">Free-range chicken simmered in a rich blackberry reduction with garlic and fresh coriander — sweet, tangy and deeply aromatic.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Signature</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Shkmeruli
+              <span class="menu-card-name-geo">შქმერული</span>
+            </div>
+          </div>
+          <span class="menu-card-price">39 ₾</span>
+        </div>
+        <p class="menu-card-desc">Roasted chicken served in a clay pan smothered in a luxurious garlic cream sauce — a Racha-Lechkhumi regional classic elevated for our kitchen.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Regional</span>
+          <span class="menu-tag">Chef's Pick</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Trout in Vine Leaves
+              <span class="menu-card-name-geo">კალმახი ვაზისფოთოლში</span>
+            </div>
+          </div>
+          <span class="menu-card-price">37 ₾</span>
+        </div>
+        <p class="menu-card-desc">Whole Mtkvari river trout wrapped in fresh grapevine leaves, stuffed with walnuts, hazelnuts and green pepper — grilled over charcoal.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Grill</span>
+          <span class="menu-tag">House Special</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chicken in Bazhe Sauce
+              <span class="menu-card-name-geo">წიწილა ბაჟეში</span>
+            </div>
+          </div>
+          <span class="menu-card-price">35 ₾</span>
+        </div>
+        <p class="menu-card-desc">Poached chicken bathed in cold bazhe — a velvety walnut and spice sauce from Mingrelia. Served chilled or at room temperature with herbs.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Mingrelian</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Megrelian Kharcho
+              <span class="menu-card-name-geo">ხარჩო მეგრულად</span>
+            </div>
+          </div>
+          <span class="menu-card-price">35 ₾</span>
+        </div>
+        <p class="menu-card-desc">Rich Mingrelian beef stew with ground walnuts and heirloom tomatoes — thick, deeply spiced and powerfully aromatic. Georgia's soul in a bowl.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Slow-Cooked</span>
+          <span class="menu-tag">Spicy</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Abkhazura with Blackberry &amp; Tashmijabi
+              <span class="menu-card-name-geo">აფხაზურა მაყვლის სოუსით და თაშმიჯაბით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">35 ₾</span>
+        </div>
+        <p class="menu-card-desc">Spiced beef and pork patties wrapped in caul fat, served with blackberry sauce and Mingrelian tashmijabi — a creamy corn porridge with sulguni.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Mingrelian</span>
+          <span class="menu-tag">Grill</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Mushroom Chakapuli
+              <span class="menu-card-name-geo">სოკოს ჩაქაფული</span>
+            </div>
+          </div>
+          <span class="menu-card-price">33 ₾</span>
+        </div>
+        <p class="menu-card-desc">Seasonal wild mushrooms slow-braised with tarragon, tkemali plum and aromatic fresh herbs — a beautifully fragrant vegetarian main course.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Seasonal</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Kvarabi · 3 pieces
+              <span class="menu-card-name-geo">კვარაბია — 3 ცალი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">28 ₾</span>
+        </div>
+        <p class="menu-card-desc">Three golden fried dumplings filled with spiced cheese and matsoni dough — served with fresh mint, garlic and sour cream on the side.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Fried</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Lobio with Mchadi
+              <span class="menu-card-name-geo">ლობიო</span>
+            </div>
+          </div>
+          <span class="menu-card-price">19 ₾</span>
+        </div>
+        <p class="menu-card-desc">Slow-cooked red kidney beans in clay pot with herbs, spices and pickled aromatics — served with a crispy mchadi cornbread and marinade.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Traditional</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Elarji Balls in Bazhe
+              <span class="menu-card-name-geo">ელარჯის ბურთები ბაჟეში</span>
+            </div>
+          </div>
+          <span class="menu-card-price">19 ₾</span>
+        </div>
+        <p class="menu-card-desc">Mingrelian cornmeal and sulguni cheese balls, lightly crisp outside, molten inside — served in cold walnut bazhe sauce. Addictive.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Mingrelian</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chicken Mtsvadi
+              <span class="menu-card-name-geo">ქათმის მწვადი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Traditional Georgian chicken skewers marinated in Georgian spices, grilled over open charcoal fire. Served with tkemali and pickled vegetables.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Grill</span>
+          <span class="menu-tag">Traditional</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-mains -->
+
+    <!-- COLD DISHES — ცივი კერძები -->
+    <div class="menu-panel" id="tab-cold" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Pkhali Variety Platter
+              <span class="menu-card-name-geo">ფხლის ნაირსახეობა</span>
+            </div>
+          </div>
+          <span class="menu-card-price">32 ₾</span>
+        </div>
+        <p class="menu-card-desc">Pumpkin pkhali, spinach pkhali, badrijani nigvzit, and Bulgarian pepper pkhali — all hand-rolled and served with mchadi waffle. A feast of walnut and vegetable.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Signature</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Salmon Salad
+              <span class="menu-card-name-geo">ორაგულის სალათი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">30 ₾</span>
+        </div>
+        <p class="menu-card-desc">Atlantic salmon with mixed salad leaves, fresh seasonal vegetables and aromatic herbs — dressed lightly with lemon and herb oil.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Light</span>
+          <span class="menu-tag">Fresh</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Gebzhalia
+              <span class="menu-card-name-geo">გებჟალია</span>
+            </div>
+          </div>
+          <span class="menu-card-price">25 ₾</span>
+        </div>
+        <p class="menu-card-desc">Mingrelian sulguni rolls filled with fresh mint and garlic, bathed in a cool matsoni and sour cream sauce with aromatic herbs.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Mingrelian</span>
+          <span class="menu-tag">Vegetarian</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Samsara Salad
+              <span class="menu-card-name-geo">სამსარას სალათი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">25 ₾</span>
+        </div>
+        <p class="menu-card-desc">Fresh heirloom tomatoes with Gurian ajika, hand-pulled sulguni and cream cheese — our house salad, bold in flavour and vivid in colour.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">House Special</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Caesar with Chicken
+              <span class="menu-card-name-geo">ცეზარი ქათმით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">25 ₾</span>
+        </div>
+        <p class="menu-card-desc">Grilled chicken breast on crisp romaine lettuce with house-made Caesar dressing, parmesan and a Mexican tortilla crisp.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">International</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Cucumber &amp; Tomato with Walnuts &amp; Kakhetian Oil
+              <span class="menu-card-name-geo">კიტრი პომიდვრის სალათი ნიგვზით და კახური ზეთით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Farm cucumber and ripe tomato with fresh herbs, red onion, ground walnuts and cold-pressed Kakhetian walnut oil. Simple, perfect.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Local</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Cucumber &amp; Tomato Salad
+              <span class="menu-card-name-geo">კიტრი პომიდვრის სალათი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">16 ₾</span>
+        </div>
+        <p class="menu-card-desc">Fresh cucumber, ripe tomato, red onion and herbs with sea salt. The simplest salad, done perfectly with the best seasonal produce.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Light</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Badrijani Nigvzit
+              <span class="menu-card-name-geo">ბადრიჯანი ნიგვზით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">14 ₾</span>
+        </div>
+        <p class="menu-card-desc">Thinly sliced fried aubergine rolled around spiced walnut paste with pomegranate seeds. A Georgian classic and perennial Samsara favourite.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Georgian Classic</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-cold -->
+
+    <!-- SOUPS — წვნიანები -->
+    <div class="menu-panel" id="tab-soups" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Sup-Kharcho
+              <span class="menu-card-name-geo">სუფხარჩო</span>
+            </div>
+          </div>
+          <span class="menu-card-price">20 ₾</span>
+        </div>
+        <p class="menu-card-desc">Traditional Georgian beef soup with walnut, plum sauce, heirloom tomato and fresh coriander — fiery, aromatic and utterly restorative.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Spicy</span>
+          <span class="menu-tag">Traditional</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chikhirtma
+              <span class="menu-card-name-geo">ჩიხირთმა</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Delicate hen broth enriched with egg yolk, white wine vinegar and fresh coriander — bright, silky and uniquely Georgian.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Light</span>
+          <span class="menu-tag">Georgian Classic</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Pelmeni in Broth
+              <span class="menu-card-name-geo">პელმენი ქოთანში</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Hand-folded beef pelmeni served in a clear bone broth with sour cream. Comfort in its most honest form — warming and deeply satisfying.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Comfort</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Mushroom Cream Soup
+              <span class="menu-card-name-geo">სოკოს კრემსუპი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">15 ₾</span>
+        </div>
+        <p class="menu-card-desc">Blended wild mushroom velouté with heavy cream, caramelised onion and roasted garlic — silky, earthy and wonderfully rich.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Rich</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-soups -->
+
+    <!-- PASTRY — ცომეული -->
+    <div class="menu-panel" id="tab-pastry" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chvishtari
+              <span class="menu-card-name-geo">ჭვიშტარი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">9 ₾</span>
+        </div>
+        <p class="menu-card-desc">Traditional Svanetian cornmeal flatbread packed with local Sulguni cheese — baked golden in a cast iron pan. Crisp outside, molten inside.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Svanetian</span>
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Freshly Baked</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Khachapuri Adjaruli
+              <span class="menu-card-name-geo">ხაჭაპური</span>
+            </div>
+          </div>
+          <span class="menu-card-price">16 ₾</span>
+        </div>
+        <p class="menu-card-desc">Boat-shaped bread filled with Adjarian sulguni, Imeretian cheese and butter, crowned with a raw egg — brought to your table sizzling hot from the stone oven.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Adjarian</span>
+          <span class="menu-tag">Stone Oven</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Lobiani
+              <span class="menu-card-name-geo">ლობიანი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">12 ₾</span>
+        </div>
+        <p class="menu-card-desc">Stone-baked flatbread generously stuffed with spiced kidney beans, fragrant fenugreek and aromatic herbs. Rustic, warming and deeply satisfying.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Freshly Baked</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Nazuki
+              <span class="menu-card-name-geo">ნაზუქი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">8 ₾</span>
+        </div>
+        <p class="menu-card-desc">Sweet spiced Georgian bread from Surami, scented with cinnamon, clove and ginger — baked in our wood-fire oven and served warm with butter.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Sweet</span>
+          <span class="menu-tag">Wood-Fire</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-pastry -->
+
+    <!-- SNACKS — სნექები -->
+    <div class="menu-panel" id="tab-snacks" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Mozzarella Sticks
+              <span class="menu-card-name-geo">მოცარელას ჩხირები</span>
+            </div>
+          </div>
+          <span class="menu-card-price">23 ₾</span>
+        </div>
+        <p class="menu-card-desc">Imported mozzarella coated in panko breadcrumbs, fried to a shatteringly crisp crust. Served with house-made tomato dipping sauce.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegetarian</span>
+          <span class="menu-tag">Crispy</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Trout Chips
+              <span class="menu-card-name-geo">კალმახის ჩიფსები</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Paper-thin slices of locally sourced mountain trout, salted and crisped to a light and addictive chip. An unexpected Samsara original.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">House Original</span>
+          <span class="menu-tag">Light</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Mushroom Chips
+              <span class="menu-card-name-geo">სოკოს ჩიფსები</span>
+            </div>
+          </div>
+          <span class="menu-card-price">15 ₾</span>
+        </div>
+        <p class="menu-card-desc">Thinly sliced seasonal mushrooms oven-dried and lightly salted — earthy, crisp and completely irresistible with a cold beer or wine.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Oven-Dried</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Chicken Strips
+              <span class="menu-card-name-geo">ქათმის ჩხირები</span>
+            </div>
+          </div>
+          <span class="menu-card-price">12 ₾</span>
+        </div>
+        <p class="menu-card-desc">Crispy golden chicken tenders, lightly salted and seasoned — served with a choice of dipping sauces including tkemali and garlic cream.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Crispy</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Georgian Fries
+              <span class="menu-card-name-geo">ფრი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">8 ₾</span>
+        </div>
+        <p class="menu-card-desc">Double-fried Kartli potato fries with Georgian seasoning salt. The perfect companion to anything — especially a cold Alkhanauri lager.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Vegan</span>
+          <span class="menu-tag">Double-Fried</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-snacks -->
+
+    <!-- DESSERTS — დესერტები -->
+    <div class="menu-panel" id="tab-desserts" role="tabpanel">
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Basque Cheesecake with Caramel
+              <span class="menu-card-name-geo">ბასკური ჩიზქეიქი კარამელით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">18 ₾</span>
+        </div>
+        <p class="menu-card-desc">Burnt Basque-style cheesecake of cream cheese, sugar, eggs and double cream — topped with a slow-cooked liquid caramel. Charred, silky and magnificent.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Signature Dessert</span>
+          <span class="menu-tag">Chef's Favourite</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Basque Cheesecake with Berries
+              <span class="menu-card-name-geo">ბასკური ჩიზქეიქი კენკრით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">17 ₾</span>
+        </div>
+        <p class="menu-card-desc">Our signature burnt cheesecake topped with a mixed Caucasian berry compote — wild blackberry, raspberry and forest strawberry. Fresh and tart.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Seasonal Berries</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Basque Cheesecake with Chocolate
+              <span class="menu-card-name-geo">ბასკური ჩიზქეიქი შოკოლადით</span>
+            </div>
+          </div>
+          <span class="menu-card-price">16 ₾</span>
+        </div>
+        <p class="menu-card-desc">The classic Samsara basque cheesecake finished with a 72% dark chocolate topping — bittersweet, rich and absolutely irresistible.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Dark Chocolate</span>
+        </div>
+      </div>
+
+      <div class="menu-card reveal delay-1">
+        <div class="menu-card-header">
+          <div>
+            <div class="menu-card-name">Classic Basque Cheesecake
+              <span class="menu-card-name-geo">ბასკური ჩიზქეიქი</span>
+            </div>
+          </div>
+          <span class="menu-card-price">15 ₾</span>
+        </div>
+        <p class="menu-card-desc">The original: cream cheese, eggs, double cream, sugar and just enough flour. Baked until the surface is dramatically dark and the centre barely set.</p>
+        <div class="menu-card-tags">
+          <span class="menu-tag">Original</span>
+          <span class="menu-tag">Vegetarian</span>
+        </div>
+      </div>
+
+    </div><!-- /tab-desserts -->
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: THE BAR
+============================================================ -->
+<section id="bar">
+  <div class="container">
+
+    <div class="bar-grid">
+      <div class="reveal-left">
+        <canvas id="bar-canvas" aria-hidden="true"></canvas>
+      </div>
+
+      <div class="reveal-right">
+        <span class="section-label">The Bar</span>
+        <h2 class="section-title">Craft<br><span class="italic-accent">Cocktails</span></h2>
+        <span class="gold-divider"></span>
+
+        <ul class="cocktail-list">
+          <li class="cocktail-item">
+            <span class="cocktail-num">01</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">Tbilisi Twilight</div>
+              <div class="cocktail-desc">Chacha, elderflower liqueur, fresh tarragon, wildflower honey syrup, lime &amp; soda water</div>
+            </div>
+            <span class="cocktail-price">22 ₾</span>
+          </li>
+          <li class="cocktail-item">
+            <span class="cocktail-num">02</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">Samsara Sour</div>
+              <div class="cocktail-desc">Georgian brandy, fresh pomegranate, egg white, cardamom bitters, rose water &amp; dried rose petals</div>
+            </div>
+            <span class="cocktail-price">24 ₾</span>
+          </li>
+          <li class="cocktail-item">
+            <span class="cocktail-num">03</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">Old Vine Negroni</div>
+              <div class="cocktail-desc">Gin, Saperavi vermouth reduction, walnut amaro, orange peel, hand-carved toasted oak ice cube</div>
+            </div>
+            <span class="cocktail-price">26 ₾</span>
+          </li>
+          <li class="cocktail-item">
+            <span class="cocktail-num">04</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">Kakheti Gold Rush</div>
+              <div class="cocktail-desc">Bourbon, Rkatsiteli honey, fresh lemon, ginger, smoked salt rim &amp; candied lemon peel</div>
+            </div>
+            <span class="cocktail-price">25 ₾</span>
+          </li>
+          <li class="cocktail-item">
+            <span class="cocktail-num">05</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">Garden of Cycles</div>
+              <div class="cocktail-desc">Vodka, fresh cucumber, Thai basil, green ajika syrup, premium tonic water, fennel frond garnish</div>
+            </div>
+            <span class="cocktail-price">20 ₾</span>
+          </li>
+          <li class="cocktail-item">
+            <span class="cocktail-num">06</span>
+            <div class="cocktail-body">
+              <div class="cocktail-name">The Crimson Ceremony</div>
+              <div class="cocktail-desc">Mezcal, Saperavi wine reduction, roasted beet, chocolate mole bitters, live rosemary smoke dome</div>
+            </div>
+            <span class="cocktail-price">28 ₾</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Wines & Beer -->
+    <div style="margin-top:7rem" class="reveal">
+      <div style="text-align:center;margin-bottom:3.5rem">
+        <span class="section-label">Georgian &amp; Imported</span>
+        <h3 class="section-title">Wine &amp; Beer</h3>
+        <span class="gold-divider center"></span>
+      </div>
+
+      <div class="drinks-grid">
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Khikhvi Classic</div>
+            <div class="drink-sub">პირველი მეღვინეობა · 0.75L · 13% · White</div>
+          </div>
+          <span class="drink-price">55 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Saperavi Classic</div>
+            <div class="drink-sub">პირველი მეღვინეობა · 0.75L · 13.5% · Red</div>
+          </div>
+          <span class="drink-price">55 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Corona Extra</div>
+            <div class="drink-sub">ლუდი კორონა ექსტრა · 335ml</div>
+          </div>
+          <span class="drink-price">13 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Alkhanauri Lager</div>
+            <div class="drink-sub">ლუდი ალხანაიძე ლაგერი · Georgian Craft</div>
+          </div>
+          <span class="drink-price">11 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Heineken Original</div>
+            <div class="drink-sub">heineken beer original · 330ml</div>
+          </div>
+          <span class="drink-price">11 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Mahou Beer</div>
+            <div class="drink-sub">MA HOU Beer · 500ml</div>
+          </div>
+          <span class="drink-price">10 ₾</span>
+        </div>
+
+        <div class="drink-card">
+          <div class="drink-info">
+            <div class="drink-name">Mahou Non-Alcoholic</div>
+            <div class="drink-sub">MA HOU Beer non alc. · 330ml</div>
+          </div>
+          <span class="drink-price">10 ₾</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: COFFEE & COLD DRINKS
+============================================================ -->
+<section id="cafe">
+  <div class="container">
+
+    <div style="text-align:center;margin-bottom:4rem" class="reveal">
+      <span class="section-label">From Morning to Night</span>
+      <h2 class="section-title">Coffee &amp; Drinks</h2>
+      <span class="gold-divider center"></span>
+    </div>
+
+    <div class="cafe-split reveal">
+      <div class="cafe-column">
+        <h3 class="cafe-column-title">Coffee — ყავა</h3>
+        <ul class="cafe-list">
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Cappuccino <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">კაპუჩინო</span></div>
+              <div class="cafe-item-sub">Espresso · steamed milk · microfoam</div>
+            </div>
+            <span class="cafe-item-price">9 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Hot Chocolate <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">ცხელი შოკოლადი</span></div>
+              <div class="cafe-item-sub">Dark chocolate · steamed milk</div>
+            </div>
+            <span class="cafe-item-price">9 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Americano <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">ამერიკანო</span></div>
+              <div class="cafe-item-sub">Double espresso · hot water</div>
+            </div>
+            <span class="cafe-item-price">7 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Espresso <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">ესპრესო</span></div>
+              <div class="cafe-item-sub">Single / double shot</div>
+            </div>
+            <span class="cafe-item-price">7 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Flat White</div>
+              <div class="cafe-item-sub">Ristretto · velvety milk</div>
+            </div>
+            <span class="cafe-item-price">9 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Latte</div>
+              <div class="cafe-item-sub">Espresso · steamed milk · light foam</div>
+            </div>
+            <span class="cafe-item-price">9 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Cold Brew</div>
+              <div class="cafe-item-sub">12-hour cold-steeped · served on ice</div>
+            </div>
+            <span class="cafe-item-price">11 ₾</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="cafe-column">
+        <h3 class="cafe-column-title">Cold Drinks — სასმელები</h3>
+        <ul class="cafe-list">
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Coca-Cola <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">კოკა-კოლა</span></div>
+              <div class="cafe-item-sub">330ml glass bottle</div>
+            </div>
+            <span class="cafe-item-price">3 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Mountain Water <span style="font-family:var(--font-body);font-size:0.7rem;color:var(--text-muted)">წყალი მთის</span></div>
+              <div class="cafe-item-sub">Still / sparkling · 500ml</div>
+            </div>
+            <span class="cafe-item-price">2 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Lagidze Lemonade</div>
+              <div class="cafe-item-sub">Tarragon · pear · citrus · cherry</div>
+            </div>
+            <span class="cafe-item-price">8 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Fresh Orange Juice</div>
+              <div class="cafe-item-sub">Pressed to order · 250ml</div>
+            </div>
+            <span class="cafe-item-price">12 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Pomegranate Juice</div>
+              <div class="cafe-item-sub">Pressed to order · seasonal Georgian</div>
+            </div>
+            <span class="cafe-item-price">14 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Iced Tea</div>
+              <div class="cafe-item-sub">Peach · lemon · mint · house-brewed</div>
+            </div>
+            <span class="cafe-item-price">8 ₾</span>
+          </li>
+          <li class="cafe-list-item">
+            <div>
+              <div class="cafe-item-name">Tonic Water</div>
+              <div class="cafe-item-sub">Fever-Tree premium Indian tonic</div>
+            </div>
+            <span class="cafe-item-price">6 ₾</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: AMBIANCE (3D tiles)
+============================================================ -->
+<section id="ambiance">
+  <div class="container">
+    <div class="ambiance-header reveal">
+      <span class="section-label">The Space</span>
+      <h2 class="section-title">Atmosphere<br><span class="italic-accent">&amp; Ambiance</span></h2>
+      <span class="gold-divider center"></span>
+    </div>
+
+    <div class="ambiance-mosaic">
+      <div class="ambiance-tile">
+        <canvas class="ambiance-tile-canvas" id="amb1" aria-hidden="true"></canvas>
+        <div class="ambiance-tile-overlay"></div>
+        <div class="ambiance-tile-content">
+          <span class="ambiance-tile-num">01 / 04</span>
+          <h3 class="ambiance-tile-title">The Main<br>Dining Hall</h3>
+          <p class="ambiance-tile-desc">Soaring ceilings, candlelight and Georgian stone walls create an intimate yet grand space for 80 guests. Open fire in winter.</p>
+        </div>
+      </div>
+
+      <div class="ambiance-tile">
+        <canvas class="ambiance-tile-canvas" id="amb2" aria-hidden="true"></canvas>
+        <div class="ambiance-tile-overlay"></div>
+        <div class="ambiance-tile-content">
+          <span class="ambiance-tile-num">02 / 04</span>
+          <h3 class="ambiance-tile-title">The Wine<br>Cellar Bar</h3>
+          <p class="ambiance-tile-desc">Underground sanctuary lined with qvevri, 400+ labels and intimate tasting tables for two to eight.</p>
+        </div>
+      </div>
+
+      <div class="ambiance-tile">
+        <canvas class="ambiance-tile-canvas" id="amb3" aria-hidden="true"></canvas>
+        <div class="ambiance-tile-overlay"></div>
+        <div class="ambiance-tile-content">
+          <span class="ambiance-tile-num">03 / 04</span>
+          <h3 class="ambiance-tile-title">The Garden<br>Terrace</h3>
+          <p class="ambiance-tile-desc">Open-air terrace with Old Tbilisi rooftop views, jasmine-draped walls and long summer evenings.</p>
+        </div>
+      </div>
+
+      <div class="ambiance-tile">
+        <canvas class="ambiance-tile-canvas" id="amb4" aria-hidden="true"></canvas>
+        <div class="ambiance-tile-overlay"></div>
+        <div class="ambiance-tile-content">
+          <span class="ambiance-tile-num">04 / 04</span>
+          <h3 class="ambiance-tile-title">The Cafe<br>Corner</h3>
+          <p class="ambiance-tile-desc">Sunlit morning nook for pour-overs, pastry and the slow beauty of a Tbilisi morning with no place to be.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: CHEF
+============================================================ -->
+<section id="chef">
+  <div class="container">
+    <div class="chef-grid">
+
+      <div class="chef-visual reveal-left">
+        <div class="chef-deco-tl"></div>
+        <canvas id="chef-canvas" aria-hidden="true"></canvas>
+        <div class="chef-deco-br"></div>
+      </div>
+
+      <div class="chef-content reveal-right">
+        <span class="section-label">Behind the Pass</span>
+        <h2 class="section-title">Meet Our<br><span class="italic-accent">Chef</span></h2>
+        <span class="gold-divider"></span>
+
+        <p class="chef-name">Nino Kvaratskhelia</p>
+        <span class="chef-role">Executive Chef &amp; Culinary Director</span>
+
+        <p>Born in Kakheti and trained at Le Cordon Bleu Paris, Nino returned to Georgia with one singular mission: to honour her grandmother's recipes while rewriting the language of Georgian fine dining.</p>
+
+        <p>Her philosophy is rooted in the land. She works directly with farmers in the Alazani Valley, selects qvevri wines personally, and evolves 30% of the menu with every season's harvest.</p>
+
+        <p>Under her leadership, Samsara has been celebrated by national media and awarded the Golden Spit of the Caucasus culinary recognition three years running.</p>
+
+        <div class="chef-awards">
+          <div class="chef-award-item">
+            <div class="chef-award-icon">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M12 14v7M9 21h6"/></svg>
+            </div>
+            <span class="chef-award-text">Golden Spit of the Caucasus — 2022, 2023, 2024</span>
+          </div>
+          <div class="chef-award-item">
+            <div class="chef-award-icon">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="chef-award-text">Le Cordon Bleu Paris — Grande Diplôme</span>
+          </div>
+          <div class="chef-award-item">
+            <div class="chef-award-icon">
+              <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="chef-award-text">Resident of Tbilisi · Proud Georgian</span>
+          </div>
+        </div>
+
+        <div class="chef-stats-row">
+          <div>
+            <span class="chef-stat-val">12+</span>
+            <span class="chef-stat-lbl">Years Experience</span>
+          </div>
+          <div>
+            <span class="chef-stat-val">4</span>
+            <span class="chef-stat-lbl">Culinary Awards</span>
+          </div>
+          <div>
+            <span class="chef-stat-val">60+</span>
+            <span class="chef-stat-lbl">Menu Items</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: GALLERY (3D rotating panels)
+============================================================ -->
+<section id="gallery" aria-label="Gallery">
+  <canvas id="gallery-canvas"></canvas>
+  <div class="gallery-ui">
+    <span>Drag to explore · Samsara Gallery</span>
+    <div class="gallery-ui-line"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: DELIVERY
+============================================================ -->
+<section id="delivery">
+  <div class="container">
+    <div class="delivery-inner reveal">
+
+      <div class="delivery-text">
+        <span class="delivery-label">Order Online</span>
+        <h2 class="delivery-title">Samsara Delivered<br>to Your Door</h2>
+        <p class="delivery-desc">Can't make it in tonight? We bring the full Samsara experience to you. Order via Glovo and enjoy our complete menu delivered across Tbilisi in under 45 minutes.</p>
+      </div>
+
+      <div class="delivery-actions">
+        <a href="https://glovoapp.com/en/ge/tbilisi/stores/samsara-tbi" target="_blank" rel="noopener" class="glovo-badge">
+          <svg class="glovo-icon" viewBox="0 0 24 24">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+          </svg>
+          Order on Glovo
+        </a>
+        <a href="tel:+99532227140" class="btn btn-outline-gold">Call to Order</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: VISIT
+============================================================ -->
+<section id="visit">
+  <div class="container">
+    <div class="visit-grid">
+
+      <div class="reveal-left">
+        <span class="section-label">Find Us</span>
+        <h2 class="section-title">Visit<br><span class="italic-accent">Samsara</span></h2>
+        <span class="gold-divider"></span>
+
+        <div class="visit-row">
+          <span class="visit-label">Address</span>
+          <span class="visit-value">14 Chardin Street<br>Tbilisi 0105, Georgia</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Hours</span>
+          <span class="visit-value">
+            Mon – Thu: 12:00 – 00:00<br>
+            Fri – Sat: 12:00 – 02:00<br>
+            Sunday: 11:00 – 23:00
+          </span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Phone</span>
+          <span class="visit-value">+995 32 227 14 00</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Email</span>
+          <span class="visit-value">hello@samsara-tbilisi.ge</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Parking</span>
+          <span class="visit-value">Valet available · Rooftop parking 200m</span>
+        </div>
+        <div class="visit-row">
+          <span class="visit-label">Delivery</span>
+          <span class="visit-value">Available via Glovo · 45 min citywide</span>
+        </div>
+      </div>
+
+      <div class="visit-map-wrap reveal-right">
+        <canvas id="map-canvas" aria-hidden="true"></canvas>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SECTION: RESERVATION
+============================================================ -->
+<section id="reservation">
+  <canvas id="res-canvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <div class="reservation-wrap reveal">
+      <span class="section-label">Book Your Table</span>
+      <h2 class="section-title">Make a<br><span class="italic-accent">Reservation</span></h2>
+      <span class="gold-divider center"></span>
+
+      <p class="reservation-lead">For parties of 8 or more, or for private dining enquiries, please contact us directly. We look forward to welcoming you to Samsara.</p>
+
+      <div class="res-form">
+        <div class="res-grid">
+          <div class="res-field">
+            <label class="res-label" for="rf-fname">First Name</label>
+            <input class="res-input" type="text" id="rf-fname" placeholder="Giorgi" autocomplete="given-name">
+          </div>
+          <div class="res-field">
+            <label class="res-label" for="rf-lname">Last Name</label>
+            <input class="res-input" type="text" id="rf-lname" placeholder="Kvaratskhelia" autocomplete="family-name">
+          </div>
+          <div class="res-field">
+            <label class="res-label" for="rf-date">Date</label>
+            <input class="res-input" type="date" id="rf-date">
+          </div>
+          <div class="res-field">
+            <label class="res-label" for="rf-time">Preferred Time</label>
+            <select class="res-select" id="rf-time">
+              <option>12:00</option>
+              <option>13:00</option>
+              <option>14:00</option>
+              <option>19:00</option>
+              <option>19:30</option>
+              <option>20:00</option>
+              <option>20:30</option>
+              <option>21:00</option>
+              <option>21:30</option>
+              <option>22:00</option>
+            </select>
+          </div>
+          <div class="res-field">
+            <label class="res-label" for="rf-guests">Number of Guests</label>
+            <select class="res-select" id="rf-guests">
+              <option>1 Guest</option>
+              <option>2 Guests</option>
+              <option>3 Guests</option>
+              <option>4 Guests</option>
+              <option>5 Guests</option>
+              <option>6 Guests</option>
+              <option>7 Guests</option>
+              <option>8+ Guests — please call</option>
+            </select>
+          </div>
+          <div class="res-field">
+            <label class="res-label" for="rf-phone">Phone Number</label>
+            <input class="res-input" type="tel" id="rf-phone" placeholder="+995 5XX XXX XXX" autocomplete="tel">
+          </div>
+          <div class="res-field full">
+            <label class="res-label" for="rf-notes">Special Requests</label>
+            <textarea class="res-textarea" id="rf-notes" placeholder="Dietary requirements, celebrations, seating preferences, allergies..."></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn-gold res-submit" id="res-submit-btn" type="button">
+          Confirm Reservation
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="footer-brand-logo">SAMSARA</span>
+        <p>A cafe, bar and restaurant in the heart of Tbilisi — where Georgian soul meets contemporary craft. Every dish, every glass, every moment is a small revolution.</p>
+        <div class="footer-social-row">
+          <a href="https://www.instagram.com/samsaratbilisi/" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram">IG</a>
+          <a href="#" class="footer-social-btn" aria-label="Facebook">FB</a>
+          <a href="#" class="footer-social-btn" aria-label="Telegram">TG</a>
+          <a href="#" class="footer-social-btn" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Explore</h4>
+        <ul>
+          <li><a href="#menu">Our Menu</a></li>
+          <li><a href="#bar">The Bar</a></li>
+          <li><a href="#cafe">Coffee</a></li>
+          <li><a href="#chef">Our Chef</a></li>
+          <li><a href="#ambiance">The Space</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Services</h4>
+        <ul>
+          <li><a href="#reservation">Reservations</a></li>
+          <li><a href="https://glovoapp.com/en/ge/tbilisi/stores/samsara-tbi" target="_blank">Order via Glovo</a></li>
+          <li><a href="#">Private Dining</a></li>
+          <li><a href="#">Wine Club</a></li>
+          <li><a href="#">Gift Cards</a></li>
+          <li><a href="#">Corporate Events</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Contact</h4>
+        <ul>
+          <li><a href="#">14 Chardin St, Tbilisi</a></li>
+          <li><a href="tel:+99532227140">+995 32 227 14 00</a></li>
+          <li><a href="mailto:hello@samsara-tbilisi.ge">hello@samsara-tbilisi.ge</a></li>
+          <li><a href="#">Mon–Thu  12:00–00:00</a></li>
+          <li><a href="#">Fri–Sat  12:00–02:00</a></li>
+          <li><a href="#">Sunday  11:00–23:00</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Samsara Tbilisi. All rights reserved.</p>
+      <p>14 Chardin Street · Tbilisi · Georgia</p>
+      <p>Designed with passion in Tbilisi</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===========================================================
+     JAVASCRIPT
+=========================================================== -->
+<script>
+'use strict';
+
+/* -----------------------------------------------
+   UTILITIES
+----------------------------------------------- */
+function isMobile() {
+  return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+    || window.innerWidth < 768;
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+
+/* -----------------------------------------------
+   LOADER
+----------------------------------------------- */
+(function initLoader() {
+  const loader    = document.getElementById('loader');
+  const percent   = document.getElementById('loader-percent');
+  let p = 0;
+  const iv = setInterval(() => {
+    p += Math.random() * 12 + 4;
+    if (p >= 100) { p = 100; clearInterval(iv); }
+    if (percent) percent.textContent = Math.floor(p) + '%';
+  }, 120);
+
+  window.addEventListener('load', () => {
+    clearInterval(iv);
+    if (percent) percent.textContent = '100%';
+    setTimeout(() => {
+      if (loader) loader.classList.add('hidden');
+    }, 600);
+  });
+
+  // Fallback
+  setTimeout(() => {
+    if (loader) loader.classList.add('hidden');
+  }, 4200);
+})();
+
+/* -----------------------------------------------
+   CURSOR  (desktop only — no cursor on touch)
+----------------------------------------------- */
+(function initCursor() {
+  if (isMobile()) return;
+  document.body.classList.add('desktop-cursor');
+
+  const cur  = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  if (!cur || !ring) return;
+
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    cur.style.left = mx + 'px';
+    cur.style.top  = my + 'px';
+  });
+
+  (function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top  = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+
+  const hoverEls = document.querySelectorAll('a, button, .cocktail-item, .menu-card, .ambiance-tile, .drink-card');
+  hoverEls.forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.transform  = 'translate(-50%,-50%) scale(2.5)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1.6)';
+      ring.style.borderColor = 'rgba(200,164,90,0.9)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.transform  = 'translate(-50%,-50%) scale(1)';
+      ring.style.transform = 'translate(-50%,-50%) scale(1)';
+      ring.style.borderColor = 'rgba(200,164,90,0.65)';
+    });
+  });
+})();
+
+/* -----------------------------------------------
+   NAVBAR
+----------------------------------------------- */
+(function initNavbar() {
+  const nav = document.getElementById('navbar');
+  if (!nav) return;
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 70);
+  }, { passive: true });
+})();
+
+/* -----------------------------------------------
+   MOBILE MENU
+----------------------------------------------- */
+const hamburger   = document.getElementById('hamburger');
+const mobileMenu  = document.getElementById('mobileMenu');
+
+function closeMobileMenu() {
+  if (!hamburger || !mobileMenu) return;
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+
+  mobileMenu.addEventListener('click', e => {
+    if (e.target === mobileMenu) closeMobileMenu();
+  });
+}
+
+/* -----------------------------------------------
+   SCROLL REVEAL
+----------------------------------------------- */
+(function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  if (!els.length) return;
+
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(el => io.observe(el));
+})();
+
+/* -----------------------------------------------
+   MENU TABS
+----------------------------------------------- */
+(function initMenuTabs() {
+  const btns   = document.querySelectorAll('.menu-tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      const target = document.getElementById('tab-' + btn.dataset.tab);
+      if (target) target.classList.add('active');
+    });
+  });
+})();
+
+/* -----------------------------------------------
+   RESERVATION TOAST
+----------------------------------------------- */
+(function initReservation() {
+  const btn   = document.getElementById('res-submit-btn');
+  const toast = document.getElementById('toast');
+  if (!btn || !toast) return;
+
+  btn.addEventListener('click', () => {
+    toast.classList.add('show');
+    btn.textContent = 'Request Sent ✓';
+    btn.disabled = true;
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => {
+        btn.textContent = 'Confirm Reservation';
+        btn.disabled = false;
+      }, 800);
+    }, 5000);
+  });
+})();
+
+/* -----------------------------------------------
+   HERO PARALLAX (CSS transform, passive)
+----------------------------------------------- */
+(function initHeroParallax() {
+  const hero = document.getElementById('hero');
+  if (!hero || isMobile()) return;
+
+  window.addEventListener('scroll', () => {
+    const sy = window.scrollY;
+    if (sy < window.innerHeight * 1.5) {
+      hero.style.transform = 'translateY(' + (sy * 0.3) + 'px)';
+    }
+  }, { passive: true });
+})();
+
+/* ===============================================
+   THREE.JS HELPERS — shared low-poly geometry
+=============================================== */
+
+// Detect mobile for reduced quality rendering
+const MOBILE = isMobile();
+const DPR    = MOBILE ? 1 : Math.min(window.devicePixelRatio, 1.5);
+
+function makeRenderer(canvas, alpha) {
+  if (!canvas) return null;
+  try {
+    const r = new THREE.WebGLRenderer({
+      canvas,
+      alpha:     alpha !== false,
+      antialias: !MOBILE,
+      powerPreference: 'low-power',
+    });
+    r.setPixelRatio(DPR);
+    r.setSize(canvas.clientWidth || canvas.offsetWidth, canvas.clientHeight || canvas.offsetHeight, false);
+    return r;
+  } catch(e) { return null; }
+}
+
+function resizeRenderer(renderer, camera, canvas) {
+  if (!renderer || !camera || !canvas) return;
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  if (renderer.domElement.width !== w * DPR || renderer.domElement.height !== h * DPR) {
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+}
+
+// A minimal ambient+point light setup
+function makeBasicLights(scene, goldIntensity, redIntensity) {
+  scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+  const g = new THREE.PointLight(0xc8a45a, goldIntensity || 2.5, 20);
+  g.position.set(3, 4, 4);
+  scene.add(g);
+  const r = new THREE.PointLight(0x8b1a1a, redIntensity || 1.5, 15);
+  r.position.set(-3, -2, 2);
+  scene.add(r);
+  return { gold: g, red: r };
+}
+
+/* ===============================================
+   3D: HERO CANVAS
+   Floating sphere + 2 rings + particle cloud
+   Mobile: fewer particles, lower segment count
+=============================================== */
+(function initHero3D() {
+  const canvas = document.getElementById('hero-canvas');
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(58, canvas.clientWidth / canvas.clientHeight, 0.1, 500);
+  camera.position.z = 9;
+
+  const lights = makeBasicLights(scene, 3, 2);
+  const movingLight = new THREE.PointLight(0x3a1a0a, 2, 18);
+  scene.add(movingLight);
+
+  // Main sphere
+  const seg = MOBILE ? 24 : 64;
+  const sphereGeo = new THREE.SphereGeometry(2.4, seg, seg);
+  const sphereMat = new THREE.MeshStandardMaterial({
+    color: 0x1a1208,
+    metalness: 0.92,
+    roughness: 0.12,
+  });
+  const sphere = new THREE.Mesh(sphereGeo, sphereMat);
+  scene.add(sphere);
+
+  // Torus ring 1
+  const rSeg = MOBILE ? 60 : 180;
+  const ring1 = new THREE.Mesh(
+    new THREE.TorusGeometry(3.4, 0.045, 8, rSeg),
+    new THREE.MeshStandardMaterial({ color: 0xc8a45a, metalness: 1, roughness: 0.08, emissive: 0xc8a45a, emissiveIntensity: 0.28 })
+  );
+  ring1.rotation.x = Math.PI * 0.35;
+  ring1.rotation.y = Math.PI * 0.1;
+  scene.add(ring1);
+
+  // Torus ring 2
+  const ring2 = new THREE.Mesh(
+    new THREE.TorusGeometry(4.1, 0.026, 8, rSeg),
+    new THREE.MeshStandardMaterial({ color: 0x8a6e35, metalness: 1, roughness: 0.18, emissive: 0x8a6e35, emissiveIntensity: 0.18 })
+  );
+  ring2.rotation.x = Math.PI * 0.55;
+  ring2.rotation.z = Math.PI * 0.2;
+  scene.add(ring2);
+
+  // Particles
+  const particleCount = MOBILE ? 200 : 500;
+  const pPos = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    const r = 5.5 + Math.random() * 5;
+    const theta = Math.random() * Math.PI * 2;
+    const phi   = Math.acos(2 * Math.random() - 1);
+    pPos[i * 3]     = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i * 3 + 2] = r * Math.cos(phi);
+  }
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.Float32BufferAttribute(pPos, 3));
+  const pMat = new THREE.PointsMaterial({ color: 0xc8a45a, size: MOBILE ? 0.06 : 0.04, transparent: true, opacity: 0.65 });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  let mouseRX = 0, mouseRY = 0;
+  if (!MOBILE) {
+    document.addEventListener('mousemove', e => {
+      mouseRX = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      mouseRY = (e.clientX / window.innerWidth  - 0.5) * 0.35;
+    });
+  }
+
+  let raf;
+  function tick(t) {
+    raf = requestAnimationFrame(tick);
+    const time = t * 0.001;
+    sphere.rotation.y = time * 0.2;
+    sphere.rotation.x = Math.sin(time * 0.28) * 0.09;
+    ring1.rotation.z  = time * 0.28;
+    ring2.rotation.y  = -time * 0.18;
+    particles.rotation.y = time * 0.04;
+    movingLight.position.x = Math.sin(time * 0.65) * 5;
+    movingLight.position.y = Math.cos(time * 0.48) * 3;
+    if (!MOBILE) {
+      scene.rotation.x += (mouseRX - scene.rotation.x) * 0.05;
+      scene.rotation.y += (mouseRY - scene.rotation.y) * 0.05;
+    }
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* ===============================================
+   3D: STORY / INTRO CANVAS  (Wine bottle)
+=============================================== */
+(function initStory3D() {
+  const canvas = document.getElementById('story-canvas');
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const aspect = canvas.clientWidth / (canvas.clientHeight || canvas.offsetHeight);
+  const camera = new THREE.PerspectiveCamera(44, aspect, 0.1, 100);
+  camera.position.set(0, 0.3, 6.5);
+
+  const lights = makeBasicLights(scene, 2, 1.2);
+  const rimLight = new THREE.PointLight(0xff6633, 1, 10);
+  rimLight.position.set(0, -4, -2);
+  scene.add(rimLight);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0x0d0805, metalness: 0.12, roughness: 0.04, transparent: true, opacity: 0.9 });
+  const goldMat  = new THREE.MeshStandardMaterial({ color: 0xc8a45a, metalness: 1, roughness: 0.1 });
+  const corkMat  = new THREE.MeshStandardMaterial({ color: 0xd4a96a, roughness: 0.9 });
+  const labelMat = new THREE.MeshStandardMaterial({ color: 0xf5efe0, roughness: 0.8 });
+  const liquidMat= new THREE.MeshStandardMaterial({ color: 0x6b0f1a, transparent: true, opacity: 0.72, roughness: 0, metalness: 0.1 });
+
+  const seg = MOBILE ? 16 : 32;
+  const body     = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.50, 2.7, seg), glassMat);
+  const shoulder = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.48, 0.75, seg), glassMat);
+  shoulder.position.y = 1.72;
+  const neck     = new THREE.Mesh(new THREE.CylinderGeometry(0.175, 0.21, 0.78, seg), glassMat);
+  neck.position.y = 2.58;
+  const cork     = new THREE.Mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.28, seg), corkMat);
+  cork.position.y = 3.08;
+  const liquid   = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.46, 2.0, seg), liquidMat);
+  liquid.position.y = -0.15;
+  const label    = new THREE.Mesh(new THREE.CylinderGeometry(0.50, 0.50, 1.1, seg, 1, true, -Math.PI*0.5, Math.PI), labelMat);
+  label.position.y = 0.1;
+
+  [body, shoulder, neck, cork, liquid, label].forEach(m => group.add(m));
+
+  // Gold bands
+  [-.52, .7].forEach(y => {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.055, seg), goldMat);
+    b.position.y = y;
+    group.add(b);
+  });
+
+  group.position.y = -0.8;
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    const time = t * 0.001;
+    group.rotation.y = time * 0.55;
+    group.position.y = -0.8 + Math.sin(time) * 0.09;
+    lights.gold.position.x = Math.sin(time * 0.5) * 3;
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* ===============================================
+   3D: BAR CANVAS  (Cocktail glass)
+=============================================== */
+(function initBar3D() {
+  const canvas = document.getElementById('bar-canvas');
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(44, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+  camera.position.set(0, 0.4, 7.5);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+  const spot = new THREE.SpotLight(0xffd89b, 2.5, 20, Math.PI / 5, 0.35);
+  spot.position.set(3, 8, 5);
+  scene.add(spot);
+  const blue = new THREE.PointLight(0x4488ff, 0.8, 10);
+  blue.position.set(-3, -2, 3);
+  scene.add(blue);
+  const goldL = new THREE.PointLight(0xc8a45a, 2, 14);
+  goldL.position.set(0, 3, 4);
+  scene.add(goldL);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  // Martini glass via lathe
+  const pts = [];
+  for (let i = 0; i <= 18; i++) {
+    pts.push(new THREE.Vector2(1.35 * (i / 18), -1.4 + (i / 18) * 1.4));
+  }
+  pts.push(new THREE.Vector2(0.065, 0.02));
+  for (let i = 0; i <= 8; i++) {
+    pts.push(new THREE.Vector2(0.055, -0.25 - (i / 8) * 1.3));
+  }
+  for (let i = 0; i <= 14; i++) {
+    pts.push(new THREE.Vector2((i / 14) * 0.85, -1.6));
+  }
+
+  const latSeg = MOBILE ? 32 : 64;
+  const glassGeo = new THREE.LatheGeometry(pts, latSeg);
+  const glassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.17, roughness: 0, metalness: 0.05, side: THREE.DoubleSide });
+  group.add(new THREE.Mesh(glassGeo, glassMat));
+
+  // Liquid
+  const lqPts = [];
+  for (let i = 0; i <= 18; i++) {
+    lqPts.push(new THREE.Vector2(1.27 * (i / 18) * 0.93, -1.4 + (i / 18) * 1.4));
+  }
+  lqPts.push(new THREE.Vector2(0.05, -0.02));
+  lqPts.push(new THREE.Vector2(0.05, -0.45));
+
+  const liquidColors = [0x8b1a1a, 0xd4a017, 0x2d6a4f, 0x1a3a5e, 0x6b2fa0];
+  let cIdx = 0;
+  const lqMat = new THREE.MeshStandardMaterial({ color: liquidColors[0], transparent: true, opacity: 0.74, roughness: 0, metalness: 0.18 });
+  group.add(new THREE.Mesh(new THREE.LatheGeometry(lqPts, latSeg), lqMat));
+
+  // Garnish
+  const garnish = new THREE.Mesh(
+    new THREE.TorusGeometry(0.24, 0.068, MOBILE ? 6 : 10, MOBILE ? 18 : 28),
+    new THREE.MeshStandardMaterial({ color: 0xff8c00, metalness: 0.2, roughness: 0.65 })
+  );
+  garnish.position.set(0.85, -0.22, 0);
+  garnish.rotation.z = Math.PI * 0.3;
+  group.add(garnish);
+
+  group.position.y = -0.2;
+
+  // Change liquid colour on cocktail hover
+  document.querySelectorAll('.cocktail-item').forEach((item, i) => {
+    item.addEventListener('mouseenter', () => {
+      lqMat.color.setHex(liquidColors[i % liquidColors.length]);
+    });
+  });
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    const time = t * 0.001;
+    group.rotation.y = Math.sin(time * 0.38) * 0.28;
+    group.position.y = -0.2 + Math.sin(time * 0.9) * 0.08;
+    goldL.position.x = Math.sin(time * 0.62) * 3.5;
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* ===============================================
+   3D: AMBIANCE TILE CANVASES
+   4 tiles — each a different floating geometry
+=============================================== */
+function makeAmbianceTile(id, colorA, colorB, geoType) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+
+  // Use IntersectionObserver to only render when visible
+  let visible = false;
+  const io = new IntersectionObserver(entries => {
+    visible = entries[0].isIntersecting;
+  }, { threshold: 0 });
+  io.observe(canvas);
+
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(56, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+  camera.position.z = 5;
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.08));
+  const p1 = new THREE.PointLight(colorA, 3, 14);
+  p1.position.set(2.5, 2.5, 3);
+  scene.add(p1);
+  const p2 = new THREE.PointLight(colorB, 2, 10);
+  p2.position.set(-2, -1.5, 2);
+  scene.add(p2);
+
+  const meshes = [];
+  const geoTypes = [
+    new THREE.IcosahedronGeometry(0.65, MOBILE ? 0 : 1),
+    new THREE.OctahedronGeometry(0.72, 0),
+    new THREE.TetrahedronGeometry(0.85, 0),
+    new THREE.BoxGeometry(0.7, 0.7, 0.7),
+  ];
+
+  const count = MOBILE ? 4 : 7;
+  for (let i = 0; i < count; i++) {
+    const geo = geoTypes[i % geoTypes.length];
+    const mat = new THREE.MeshStandardMaterial({
+      color: i % 2 === 0 ? colorA : colorB,
+      metalness: 0.82,
+      roughness: 0.18,
+      wireframe: i > count - 2,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.position.set((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 6, (Math.random() - 0.5) * 1.5);
+    m.userData = {
+      vx: (Math.random() - 0.5) * 0.003,
+      vy: (Math.random() - 0.5) * 0.003,
+      rx: 0.003 + Math.random() * 0.003,
+      ry: 0.004 + Math.random() * 0.003,
+    };
+    meshes.push(m);
+    scene.add(m);
+  }
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const time = t * 0.001;
+    meshes.forEach(m => {
+      m.rotation.x += m.userData.rx;
+      m.rotation.y += m.userData.ry;
+      m.position.x += m.userData.vx;
+      m.position.y += m.userData.vy;
+      if (Math.abs(m.position.x) > 4) m.userData.vx *= -1;
+      if (Math.abs(m.position.y) > 4) m.userData.vy *= -1;
+    });
+    p1.position.x = Math.sin(time * 0.48) * 3;
+    p1.position.y = Math.cos(time * 0.65) * 2;
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+}
+
+makeAmbianceTile('amb1', 0xc8a45a, 0x3a2510, 0);
+makeAmbianceTile('amb2', 0x3a1a0a, 0xc8a45a, 1);
+makeAmbianceTile('amb3', 0x1a3a1a, 0x4a8a4a, 2);
+makeAmbianceTile('amb4', 0x3a2510, 0xc8a45a, 3);
+
+/* ===============================================
+   3D: CHEF CANVAS  (Cooking pan scene)
+=============================================== */
+(function initChef3D() {
+  const canvas = document.getElementById('chef-canvas');
+  if (!canvas) return;
+
+  let visible = false;
+  const io = new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.1 });
+  io.observe(canvas);
+
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(48, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+  camera.position.set(0, 0.8, 8.5);
+
+  scene.add(new THREE.AmbientLight(0xfff5e0, 0.15));
+  const warm = new THREE.PointLight(0xff8c00, 2.5, 20);
+  warm.position.set(0, 3.5, 3);
+  scene.add(warm);
+  const cool = new THREE.PointLight(0xc8a45a, 1.8, 15);
+  cool.position.set(-3, 0, 2.5);
+  scene.add(cool);
+  const flameL = new THREE.PointLight(0xff4500, 0, 5);
+  scene.add(flameL);
+
+  const group = new THREE.Group();
+  scene.add(group);
+  const panSeg = MOBILE ? 20 : 32;
+
+  // Pan body
+  const panMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, metalness: 0.95, roughness: 0.08 });
+  const pan    = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.22, 0.38, panSeg), panMat);
+  pan.position.y = -1;
+  group.add(pan);
+
+  // Pan rim ring
+  const rimM  = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.9, roughness: 0.14 });
+  const rim   = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.076, 8, panSeg), rimM);
+  rim.position.y = -0.81;
+  group.add(rim);
+
+  // Pan handle
+  const hMat  = new THREE.MeshStandardMaterial({ color: 0x2a1a0a, roughness: 0.78 });
+  const handle= new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 2.5, 10), hMat);
+  handle.rotation.z = Math.PI / 2;
+  handle.position.set(2.3, -0.9, 0);
+  group.add(handle);
+
+  // Food items
+  const foodColors = [0xff6b35, 0xffd700, 0x8b4513, 0xff4500, 0x228b22, 0xffaa00, 0xcc2200];
+  const foodMeshes = [];
+  const fSeg = MOBILE ? 8 : 16;
+  for (let i = 0; i < (MOBILE ? 5 : 8); i++) {
+    const r   = 0.14 + Math.random() * 0.18;
+    const mat = new THREE.MeshStandardMaterial({ color: foodColors[i % foodColors.length], roughness: 0.72, metalness: 0.04 });
+    const m   = new THREE.Mesh(new THREE.SphereGeometry(r, fSeg, fSeg), mat);
+    const ang = (i / (MOBILE ? 5 : 8)) * Math.PI * 2;
+    m.position.set(Math.cos(ang) * 0.72 + (Math.random() - 0.5) * 0.25, -0.7, Math.sin(ang) * 0.58 + (Math.random() - 0.5) * 0.25);
+    m.userData = { baseY: m.position.y, spd: 0.3 + Math.random() * 0.5, ph: Math.random() * Math.PI * 2 };
+    foodMeshes.push(m);
+    group.add(m);
+  }
+
+  // Steam particles
+  const steamCount = MOBILE ? 10 : 20;
+  const steamMeshes = [];
+  const sMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.12, roughness: 1 });
+  for (let i = 0; i < steamCount; i++) {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.035, 5, 5), sMat.clone());
+    m.userData = {
+      ox: (Math.random() - 0.5) * 2.2,
+      speed: 0.007 + Math.random() * 0.009,
+      phase: Math.random() * Math.PI * 2,
+      life: Math.random(),
+    };
+    steamMeshes.push(m);
+    group.add(m);
+  }
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const time = t * 0.001;
+    group.rotation.y = Math.sin(time * 0.28) * 0.18;
+    foodMeshes.forEach(f => {
+      f.position.y = f.userData.baseY + Math.sin(time * f.userData.spd + f.userData.ph) * 0.045;
+      f.rotation.y += 0.008;
+    });
+    steamMeshes.forEach(s => {
+      s.userData.life += s.userData.speed;
+      if (s.userData.life > 1) { s.userData.life = 0; s.userData.ox = (Math.random() - 0.5) * 2.2; }
+      const l = s.userData.life;
+      s.position.x = s.userData.ox + Math.sin(time * 1.8 + s.userData.phase) * 0.18;
+      s.position.y = -0.5 + l * 3;
+      s.material.opacity = 0.18 * (1 - l);
+      const sc = 0.4 + l * 1.8;
+      s.scale.set(sc, sc, sc);
+    });
+    flameL.intensity = 1.3 + Math.sin(time * 7.5) * 0.45;
+    warm.position.x  = Math.sin(time * 0.45) * 3;
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* ===============================================
+   3D: GALLERY CANVAS  (Rotating panel carousel)
+=============================================== */
+(function initGallery3D() {
+  const canvas = document.getElementById('gallery-canvas');
+  if (!canvas) return;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, alpha: false, powerPreference: 'low-power' });
+  renderer.setPixelRatio(DPR);
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  renderer.setClearColor(0x0a0806);
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(58, canvas.clientWidth / canvas.clientHeight, 0.1, 200);
+  camera.position.set(0, 0, 9);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const p1 = new THREE.PointLight(0xc8a45a, 3, 22);
+  p1.position.set(5, 3, 5);
+  scene.add(p1);
+  const p2 = new THREE.PointLight(0xff4400, 1.2, 16);
+  p2.position.set(-5, -2, 3);
+  scene.add(p2);
+
+  const panels  = [];
+  const N       = MOBILE ? 8 : 14;
+  const radius  = 7;
+  const goldColors = [0xc8a45a, 0x8a6e35, 0xe8c97a, 0xd4a455];
+  const panelBgs   = [0x1a0f05, 0x0d0a05, 0x150c08, 0x1e1208, 0x120d04, 0x1a0f08, 0x0e0a04, 0x180e06, 0x1c1008, 0x100c04, 0x14100a, 0x1a0f06, 0x110c06, 0x1c1208];
+
+  const wArr  = [1.75, 1.95, 2.1, 1.85, 1.7, 2.0, 1.9];
+  const hArr  = [2.2, 2.5, 2.3, 2.7, 2.1, 2.4, 2.6];
+
+  for (let i = 0; i < N; i++) {
+    const w = wArr[i % wArr.length];
+    const h = hArr[i % hArr.length];
+    const panelMat = new THREE.MeshStandardMaterial({ color: panelBgs[i % panelBgs.length], metalness: 0.25, roughness: 0.75 });
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.07), panelMat);
+
+    // Gold frame
+    const frameMat = new THREE.MeshStandardMaterial({ color: goldColors[i % goldColors.length], metalness: 0.95, roughness: 0.12 });
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, h + 0.16, 0.04), frameMat);
+    frame.position.z = -0.022;
+    panel.add(frame);
+
+    const baseAngle = (i / N) * Math.PI * 2;
+    panel.position.set(Math.cos(baseAngle) * radius, (Math.random() - 0.5) * 2.8, Math.sin(baseAngle) * radius);
+    panel.rotation.y = -baseAngle;
+    panel.userData   = { baseAngle, baseY: panel.position.y, speed: 0.00028 + Math.random() * 0.00018 };
+    panels.push(panel);
+    scene.add(panel);
+  }
+
+  // Drag rotation
+  let isDragging  = false;
+  let lastClientX = 0;
+  let velocity    = 0;
+  let baseRot     = 0;
+
+  function onDown(x) { isDragging = true; lastClientX = x; }
+  function onMove(x) {
+    if (!isDragging) return;
+    velocity    = (x - lastClientX) * 0.005;
+    lastClientX = x;
+  }
+  function onUp() { isDragging = false; }
+
+  canvas.addEventListener('mousedown',  e => onDown(e.clientX));
+  canvas.addEventListener('mousemove',  e => onMove(e.clientX));
+  canvas.addEventListener('mouseup',    onUp);
+  canvas.addEventListener('mouseleave', onUp);
+
+  canvas.addEventListener('touchstart', e => onDown(e.touches[0].clientX), { passive: true });
+  canvas.addEventListener('touchmove',  e => { onMove(e.touches[0].clientX); }, { passive: true });
+  canvas.addEventListener('touchend',   onUp, { passive: true });
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    const time = t * 0.001;
+    if (!isDragging) velocity *= 0.93;
+    baseRot += isDragging ? velocity : 0.0028 + velocity;
+
+    panels.forEach((p, i) => {
+      const a = p.userData.baseAngle + baseRot;
+      p.position.x = Math.cos(a) * radius;
+      p.position.z = Math.sin(a) * radius;
+      p.position.y = p.userData.baseY + Math.sin(time * 0.9 + i * 0.8) * 0.28;
+      p.rotation.y = -a;
+    });
+
+    p1.position.x = Math.sin(time * 0.38) * 7;
+    p1.position.z = Math.cos(time * 0.38) * 7;
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => {
+    camera.aspect = canvas.clientWidth / canvas.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  }, { passive: true });
+})();
+
+/* ===============================================
+   3D: MAP CANVAS  (Abstract Tbilisi city view)
+=============================================== */
+(function initMap3D() {
+  const canvas = document.getElementById('map-canvas');
+  if (!canvas) return;
+
+  let visible = false;
+  const io = new IntersectionObserver(e => { visible = e[0].isIntersecting; }, { threshold: 0.1 });
+  io.observe(canvas);
+
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const aspect = canvas.clientWidth / canvas.clientHeight;
+  const camera = new THREE.PerspectiveCamera(48, aspect, 0.1, 100);
+  camera.position.set(0, 5.5, 9);
+  camera.lookAt(0, 0, 0);
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  const goldL = new THREE.PointLight(0xc8a45a, 2, 22);
+  goldL.position.set(2, 7, 5);
+  scene.add(goldL);
+
+  // Ground
+  const ground = new THREE.Mesh(
+    new THREE.PlaneGeometry(16, 16),
+    new THREE.MeshStandardMaterial({ color: 0x0a0806, roughness: 0.95 })
+  );
+  ground.rotation.x = -Math.PI / 2;
+  scene.add(ground);
+
+  // Grid lines
+  const gridMat = new THREE.LineBasicMaterial({ color: 0x1a1408, transparent: true, opacity: 0.9 });
+  const gridStep = 1.6;
+  for (let x = -7; x <= 7; x += gridStep) {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, 0.01, -7), new THREE.Vector3(x, 0.01, 7)]);
+    scene.add(new THREE.Line(geo, gridMat));
+  }
+  for (let z = -7; z <= 7; z += gridStep) {
+    const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-7, 0.01, z), new THREE.Vector3(7, 0.01, z)]);
+    scene.add(new THREE.Line(geo, gridMat));
+  }
+
+  // Buildings
+  const bMat = new THREE.MeshStandardMaterial({ color: 0x1a1410, metalness: 0.2, roughness: 0.82 });
+  const buildingData = [
+    [-3.2, 0.45, -2.1], [3.1, 0.65, -2.9], [-1.6, 0.32, 2.2],
+    [4.2, 0.54, 0.9],   [-4.1, 0.38, 0.8], [1.4, 0.72, -1.1],
+    [-2.1, 0.44, -3.3], [2.4, 0.42, 2.4],  [0.1, 0.48, 3.4],
+    [4.5, 0.31, -0.8],  [-0.8, 0.55, -1.5],
+  ];
+  buildingData.forEach(([x, hy, z]) => {
+    const w  = 0.38 + Math.random() * 0.48;
+    const d  = 0.38 + Math.random() * 0.38;
+    const bm = bMat.clone();
+    bm.color.setHex(0x110d08 + Math.floor(Math.random() * 0x080604));
+    const m  = new THREE.Mesh(new THREE.BoxGeometry(w, hy * 2, d), bm);
+    m.position.set(x, hy, z);
+    scene.add(m);
+    const wl = new THREE.PointLight(0xffd89b, 0.25, 2);
+    wl.position.set(x, hy * 1.6, z);
+    scene.add(wl);
+  });
+
+  // Marker
+  const markerMat = new THREE.MeshStandardMaterial({ color: 0xc8a45a, emissive: 0xc8a45a, emissiveIntensity: 0.85 });
+  const marker    = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.55, 8), markerMat);
+  marker.position.set(0, 0.28, 0);
+  scene.add(marker);
+
+  const markerGlow = new THREE.PointLight(0xc8a45a, 2.2, 3.5);
+  markerGlow.position.set(0, 0.8, 0);
+  scene.add(markerGlow);
+
+  // Pulse ring
+  const pulseMat = new THREE.MeshBasicMaterial({ color: 0xc8a45a, transparent: true, opacity: 0.7, side: THREE.DoubleSide });
+  const pulse    = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.22, 32), pulseMat);
+  pulse.rotation.x = -Math.PI / 2;
+  pulse.position.y = 0.02;
+  scene.add(pulse);
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    if (!visible) return;
+    const time = t * 0.001;
+    const s = 1 + Math.sin(time * 2.1) * 0.75;
+    pulse.scale.set(s * 5, s * 5, 1);
+    pulseMat.opacity = 0.45 * (1 - (s - 0.25) / 1.75);
+    marker.position.y = 0.28 + Math.sin(time * 1.9) * 0.07;
+    camera.position.x = Math.sin(time * 0.14) * 1.2;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* ===============================================
+   3D: RESERVATION BG CANVAS  (Floating gems)
+=============================================== */
+(function initRes3D() {
+  const canvas = document.getElementById('res-canvas');
+  const renderer = makeRenderer(canvas, true);
+  if (!renderer) return;
+
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(58, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
+  camera.position.z = 7;
+
+  const p1 = new THREE.PointLight(0xc8a45a, 1.8, 15);
+  p1.position.set(3, 2, 3);
+  scene.add(p1);
+  const p2 = new THREE.PointLight(0x8b1a1a, 1.3, 12);
+  p2.position.set(-3, -2, 2);
+  scene.add(p2);
+
+  const count = MOBILE ? 12 : 22;
+  const gems  = [];
+  const gemColors  = [0xc8a45a, 0x3a2510, 0x1a0f05, 0x8a6e35, 0x2a1808];
+  const gemGeos    = [
+    new THREE.IcosahedronGeometry(0.14, 0),
+    new THREE.OctahedronGeometry(0.18, 0),
+    new THREE.TetrahedronGeometry(0.22, 0),
+  ];
+
+  for (let i = 0; i < count; i++) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: gemColors[i % gemColors.length],
+      metalness: 0.85,
+      roughness: 0.15,
+      wireframe: Math.random() > 0.62,
+    });
+    const m = new THREE.Mesh(gemGeos[i % gemGeos.length], mat);
+    m.position.set((Math.random() - 0.5) * 11, (Math.random() - 0.5) * 9, (Math.random() - 0.5) * 3);
+    m.userData = {
+      vx: (Math.random() - 0.5) * 0.0045,
+      vy: (Math.random() - 0.5) * 0.0045,
+      rx: 0.005 + Math.random() * 0.008,
+      ry: 0.006 + Math.random() * 0.007,
+    };
+    gems.push(m);
+    scene.add(m);
+  }
+
+  function tick(t) {
+    requestAnimationFrame(tick);
+    gems.forEach(m => {
+      m.position.x += m.userData.vx;
+      m.position.y += m.userData.vy;
+      if (Math.abs(m.position.x) > 7) m.userData.vx *= -1;
+      if (Math.abs(m.position.y) > 6) m.userData.vy *= -1;
+      m.rotation.x += m.userData.rx;
+      m.rotation.y += m.userData.ry;
+    });
+    renderer.render(scene, camera);
+  }
+  tick(0);
+
+  window.addEventListener('resize', () => resizeRenderer(renderer, camera, canvas), { passive: true });
+})();
+
+/* -----------------------------------------------
+   SMOOTH SCROLL for anchor links
+----------------------------------------------- */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    closeMobileMenu();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+/* -----------------------------------------------
+   MOBILE: Set today as min date in reservation
+----------------------------------------------- */
+(function setMinDate() {
+  const dateInput = document.getElementById('rf-date');
+  if (!dateInput) return;
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+  dateInput.value = today;
+})();
+
+/* -----------------------------------------------
+   PASSIVE WHEEL for canvas elements (performance)
+----------------------------------------------- */
+document.querySelectorAll('canvas').forEach(c => {
+  c.addEventListener('wheel', e => {}, { passive: true });
+});
+
+</script>
+</body>
+</html>
